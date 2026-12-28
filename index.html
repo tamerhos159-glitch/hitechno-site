@@ -570,7 +570,7 @@
     </div>
     <div id="footerTagline">صيانة أجهزة منزلية وقطع غيار — براون، كينوود، مولينكس، باناسونيك، تورنيدو.</div>
     <div>واتساب واتصال: <a class="f-phone" href="tel:+201278644977"><span data-phone>01278644977</span></a></div>
-    <div class="fineprint">© 2026 <span data-biz>هاي تكنو تريد</span>. جميع الحقوق محفوظة. <a href="admin.html" title="لوحة التحكم" aria-label="لوحة التحكم" style="color:#8697B0;text-decoration:none;font-size:15px">⚙</a></div>
+    <div class="fineprint">© 2026 <span data-biz>هاي تكنو تريد</span>. جميع الحقوق محفوظة.</div>
   </div>
 </footer>
 
@@ -585,95 +585,6 @@
   </a>
 </nav>
 
-<script>
-(function () {
-  var KEY = 'hitechno_site_v1';
-  var ICONS = {
-    mixer: '<path d="M7 4h10"/><path d="M12 4v3"/><path d="M5 14h14a7 7 0 0 1-14 0Z"/><path d="M12 7a3.5 3.5 0 0 1 3.5 3.5V14"/>',
-    microwave: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="6" y="8" width="8" height="8" rx="1.5"/><path d="M17 9v1M17 13v1M17 17v.5"/>',
-    vacuum: '<path d="M4 11h11a4 4 0 0 1 4 4v5"/><path d="M4 11V8"/><path d="M19 20H8"/><path d="M4 20h1"/><path d="M7 8h5"/><circle cx="17" cy="5" r="2"/>',
-    blender: '<path d="M8 3h8l-1 5H9L8 3Z"/><path d="M9 8h6l1.5 11a2 2 0 0 1-2 2.3H9.5a2 2 0 0 1-2-2.3L9 8Z"/><path d="M9 15h6"/>',
-    parts: '<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H10a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V10a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',
-    chat: '<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/>',
-    wrench: '<path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.8 2.8 0 0 1-4-4l9.4-9.4Z"/><path d="M4 4l4 4"/>',
-    star: '<path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.8l6.5-.9Z"/>'
-  };
-
-  var cfg = null;
-  try { cfg = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { cfg = null; }
-  if (!cfg || typeof cfg !== 'object') return;
-
-  function svg(name) {
-    var d = ICONS[name] || ICONS.parts;
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
-  }
-  function text(sel, val) {
-    if (typeof val !== 'string' || !val.trim()) return;
-    document.querySelectorAll(sel).forEach(function (el) { el.textContent = val; });
-  }
-
-  if (cfg.bizName) {
-    text('[data-biz]', cfg.bizName);
-    document.title = cfg.bizName + ' | صيانة أجهزة وقطع غيار';
-  }
-  if (cfg.tagline) text('.brand-sub', cfg.tagline);
-  if (cfg.heroTitle) text('#heroTitleText', cfg.heroTitle);
-  if (cfg.heroAccent) text('#heroAccent', cfg.heroAccent);
-  if (cfg.intro) text('#heroLead', cfg.intro);
-  if (cfg.contactTitle) text('#contactTitle', cfg.contactTitle);
-  if (cfg.contactText) text('#contactText', cfg.contactText);
-  if (cfg.footerTagline) text('#footerTagline', cfg.footerTagline);
-
-  if (cfg.phone) {
-    var raw = String(cfg.phone);
-    var tel = '+' + raw.replace(/[^\d]/g, '');
-    document.querySelectorAll('a[href^="tel:"]').forEach(function (a) { a.setAttribute('href', 'tel:' + tel); });
-    document.querySelectorAll('[data-phone]').forEach(function (el) { el.textContent = raw; });
-    var intl = cfg.whatsappIntl || (function () {
-      var d = raw.replace(/\D/g, '');
-      return d.charAt(0) === '0' ? '20' + d.slice(1) : d;
-    })();
-    document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) { a.setAttribute('href', 'https://wa.me/' + intl); });
-  }
-
-  var offerBar = document.getElementById('offerBar');
-  if (offerBar) {
-    if (cfg.offer && cfg.offer.trim()) {
-      document.getElementById('offerText').textContent = cfg.offer.trim();
-      offerBar.hidden = false;
-    } else {
-      offerBar.hidden = true;
-    }
-  }
-
-  var grid = document.getElementById('servicesGrid');
-  if (grid && Array.isArray(cfg.services) && cfg.services.length) {
-    grid.innerHTML = cfg.services.map(function (s) {
-      var card = document.createElement('article');
-      card.className = 'card';
-      var ico = document.createElement('div');
-      ico.className = 'card-ico';
-      ico.innerHTML = svg(s.icon);
-      var h = document.createElement('h3');
-      h.textContent = s.name || '';
-      var p = document.createElement('p');
-      p.textContent = s.desc || '';
-      card.appendChild(ico); card.appendChild(h); card.appendChild(p);
-      return card.outerHTML;
-    }).join('');
-  }
-
-  var pills = document.getElementById('brandsPills');
-  if (pills && Array.isArray(cfg.brands) && cfg.brands.length) {
-    pills.innerHTML = cfg.brands.map(function (b) {
-      var ar = (typeof b === 'string') ? b : (b.ar || '');
-      var en = (typeof b === 'string') ? '' : (b.en || '');
-      var s = '<span class="pill"><i aria-hidden="true"></i> ' + ar.replace(/[<>&]/g, '') + (en ? ' <em>' + en.replace(/[<>&]/g, '') + '</em>' : '') + '</span>';
-      return s;
-    }).join('');
-  }
-})();
-</script>
 
 </body>
 </html>
