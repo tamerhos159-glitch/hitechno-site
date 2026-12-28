@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هاي تكنو تريد | صيانة أجهزة منزلية وقطع غيار</title>
+<meta name="description" content="هاي تكنو تريد — صيانة العجانات والكيتشن ماشين والمايكروويف والمكانس والخلاطات، وقطع غيار متوفرة لبراون وكينوود ومولينكس وباناسونيك وتورنيدو. مفيش رسوم كشف.">
+<meta name="theme-color" content="#0E1B33">
+<meta property="og:type" content="website">
+<meta property="og:title" content="هاي تكنو تريد | صيانة أجهزة منزلية وقطع غيار">
+<meta property="og:description" content="صيانة العجانات والكيتشن ماشين والمايكروويف والمكانس والخلاطات، وقطع غيار متوفرة. مفيش رسوم كشف.">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://tamerhos159-glitch.github.io/hitechno-site/">
+<meta property="og:site_name" content="هاي تكنو تريد">
+<meta property="og:image" content="https://tamerhos159-glitch.github.io/hitechno-site/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="هاي تكنو تريد - صيانة أجهزة منزلية وقطع غيار">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tamerhos159-glitch.github.io/hitechno-site/preview.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1B33'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='27' font-weight='700' fill='%23F07C1E' text-anchor='middle'%3EHT%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#0E1B33;
+    --navy-2:#16253F;
+    --navy-3:#1D3055;
+    --orange:#F07C1E;
+    --orange-dark:#D2660F;
+    --orange-soft:#FDEFE2;
+    --ink:#12203A;
+    --muted:#5B6B85;
+    --line:#E3E8F0;
+    --bg:#F6F7FA;
+    --card:#FFFFFF;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(14,27,51,.08);
+    --shadow-sm:0 4px 14px rgba(14,27,51,.06);
+    --max:1080px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,Arial,sans-serif;
+    font-size:17px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{line-height:1.45;margin:0;font-weight:800;letter-spacing:0}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  img,svg{max-width:100%}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:40;
+    background:rgba(14,27,51,.96);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px}
+  .brand{display:flex;align-items:center;gap:11px;color:#fff}
+  .brand-mark{
+    width:42px;height:42px;border-radius:12px;flex:0 0 auto;
+    background:linear-gradient(150deg,var(--orange),var(--orange-dark));
+    display:grid;place-items:center;color:#fff;
+    box-shadow:0 6px 16px rgba(240,124,30,.35);
+  }
+  .brand-mark svg{width:24px;height:24px}
+  .brand-name{font-weight:800;font-size:19px;line-height:1.3}
+  .brand-sub{display:block;font-size:12.5px;font-weight:500;color:#B9C6DB;line-height:1.4}
+  .header-call{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--orange);color:#fff;font-weight:700;font-size:15px;
+    padding:10px 16px;border-radius:12px;white-space:nowrap;
+    box-shadow:0 6px 16px rgba(240,124,30,.3);
+  }
+  .header-call svg{width:18px;height:18px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(900px 380px at 85% -10%, rgba(240,124,30,.22), transparent 60%),
+      linear-gradient(170deg,var(--navy) 0%,var(--navy-2) 60%,var(--navy-3) 100%);
+    color:#fff;
+    padding:44px 0 52px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero:after{
+    content:"";position:absolute;inset-inline-start:-120px;bottom:-160px;
+    width:340px;height:340px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.09);
+  }
+  .hero-grid{display:grid;gap:34px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(240,124,30,.15);color:#FFC48F;
+    border:1px solid rgba(240,124,30,.35);
+    font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:999px;margin-bottom:18px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+  .hero h1{font-size:clamp(27px,6.4vw,44px);letter-spacing:-.2px}
+  .hero h1 .accent{color:var(--orange)}
+  .hero p.lead{margin-top:16px;font-size:16.5px;color:#C7D2E4;max-width:56ch}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    font-weight:800;font-size:16px;padding:14px 22px;border-radius:14px;
+    border:1px solid transparent;transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn svg{width:20px;height:20px;flex:0 0 auto}
+  .btn-wa{background:#22C35E;color:#04310F;box-shadow:0 10px 24px rgba(34,195,94,.25)}
+  .btn-call{background:#fff;color:var(--navy);box-shadow:0 10px 24px rgba(0,0,0,.16)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+  .btn:active{transform:translateY(1px)}
+  .hero-note{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;color:#A9B7CD}
+  .hero-note span{display:inline-flex;align-items:center;gap:7px}
+  .hero-note svg{width:16px;height:16px;color:var(--orange)}
+
+  /* hero device panel */
+  .device-panel{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:24px;padding:22px;
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  }
+  .device{
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:16px;padding:16px 14px;text-align:center;color:#E8EEF8;
+  }
+  .device svg{width:34px;height:34px;color:var(--orange);margin-bottom:8px}
+  .device b{display:block;font-size:14.5px;font-weight:700;line-height:1.4}
+
+  /* ---------- offer bar ---------- */
+  .offer-bar{
+    background:linear-gradient(90deg,var(--orange),var(--orange-dark));
+    color:#fff;font-weight:700;font-size:15px;text-align:center;
+  }
+  .offer-bar .wrap{padding-top:12px;padding-bottom:12px}
+
+  /* ---------- facts strip ---------- */
+  .facts{background:var(--card);border-bottom:1px solid var(--line)}
+  .facts .wrap{display:grid;grid-template-columns:1fr;gap:0;padding-top:6px;padding-bottom:6px}
+  .fact{display:flex;align-items:flex-start;gap:12px;padding:16px 0;border-bottom:1px dashed var(--line)}
+  .fact:last-child{border-bottom:0}
+  .fact-ico{
+    width:38px;height:38px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
+    background:var(--orange-soft);color:var(--orange-dark);
+  }
+  .fact-ico svg{width:20px;height:20px}
+  .fact b{display:block;font-size:16px}
+  .fact small{display:block;color:var(--muted);font-size:13.5px;line-height:1.6}
+
+  /* ---------- sections ---------- */
+  section{padding:52px 0}
+  .sec-head{max-width:60ch;margin-bottom:26px}
+  .kicker{
+    color:var(--orange-dark);font-weight:800;font-size:13.5px;
+    letter-spacing:.4px;display:block;margin-bottom:8px;
+  }
+  .sec-head h2{font-size:clamp(22px,4.6vw,30px)}
+  .sec-head p{margin-top:10px;color:var(--muted);font-size:16px}
+
+  .cards{display:grid;grid-template-columns:1fr;gap:14px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;box-shadow:var(--shadow-sm);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card-ico{
+    width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+    background:linear-gradient(150deg,var(--navy),var(--navy-3));color:#FFB878;margin-bottom:14px;
+  }
+  .card-ico svg{width:24px;height:24px}
+  .card h3{font-size:17.5px;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:15px;line-height:1.8}
+
+  /* brands */
+  .brands-sec{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+  .pill{
+    display:inline-flex;align-items:center;gap:9px;
+    background:#F2F5FA;border:1px solid var(--line);border-radius:999px;
+    padding:9px 16px;font-weight:700;font-size:15px;color:var(--navy);
+  }
+  .pill i{width:8px;height:8px;border-radius:50%;background:var(--orange);display:inline-block}
+  .pill em{font-style:normal;font-weight:600;font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:1fr;gap:14px;counter-reset:step}
+  .step{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 20px 18px;position:relative;box-shadow:var(--shadow-sm);
+  }
+  .step-num{
+    width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:var(--navy);color:#fff;font-weight:800;font-size:15px;margin-bottom:12px;
+  }
+  .step h3{font-size:17px;margin-bottom:5px}
+  .step p{color:var(--muted);font-size:15px}
+
+  /* parts callout */
+  .parts{
+    background:linear-gradient(150deg,var(--navy),var(--navy-3));
+    color:#fff;border-radius:24px;padding:28px 22px;
+    display:grid;gap:18px;box-shadow:var(--shadow);
+  }
+  .parts h2{font-size:clamp(21px,4.4vw,27px)}
+  .parts p{color:#C4D0E3;font-size:15.5px;margin-top:10px}
+  .parts ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:9px}
+  .parts li{display:flex;align-items:flex-start;gap:10px;font-size:15px;color:#E4EBF6}
+  .parts li svg{width:18px;height:18px;flex:0 0 auto;margin-top:5px;color:var(--orange)}
+
+  /* faq */
+  .faq{display:grid;gap:10px}
+  details{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;box-shadow:var(--shadow-sm);
+  }
+  details[open]{border-color:#F3D2B4}
+  summary{
+    cursor:pointer;font-weight:700;font-size:16px;list-style:none;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary:after{
+    content:"+";font-size:22px;font-weight:700;color:var(--orange-dark);line-height:1;
+    flex:0 0 auto;
+  }
+  details[open] summary:after{content:"–"}
+  details p{margin-top:10px;color:var(--muted);font-size:15px}
+
+  /* contact */
+  .contact{
+    background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .contact-box{
+    background:linear-gradient(160deg,#FFF7EF,#FDF0E3);
+    border:1px solid #F6DCC2;border-radius:24px;padding:28px 22px;text-align:center;
+  }
+  .contact-box h2{font-size:clamp(22px,4.8vw,30px)}
+  .contact-box p{color:#6B5A48;margin-top:10px;font-size:15.5px}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+  .btn-solid-navy{background:var(--navy);color:#fff;box-shadow:0 10px 24px rgba(14,27,51,.18)}
+  .phone-line{margin-top:16px;font-size:15px;color:#6B5A48}
+  .phone-line b{direction:ltr;unicode-bidi:embed;font-size:19px;color:var(--navy);letter-spacing:.5px}
+
+  /* footer */
+  footer{background:var(--navy);color:#A9B7CD;padding:30px 0 96px;font-size:14px}
+  footer .wrap{display:grid;gap:12px}
+  footer .f-brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:16px}
+  footer .f-brand .brand-mark{width:34px;height:34px;border-radius:10px}
+  footer .f-brand .brand-mark svg{width:19px;height:19px}
+  footer a.f-phone{direction:ltr;unicode-bidi:embed;color:#FFC48F;font-weight:700}
+  .fineprint{border-top:1px solid rgba(255,255,255,.1);padding-top:12px;font-size:13px;color:#8697B0}
+
+  /* mobile sticky action bar */
+  .action-bar{
+    position:fixed;inset-inline:0;bottom:0;z-index:60;
+    background:rgba(255,255,255,.97);
+    border-top:1px solid var(--line);
+    box-shadow:0 -8px 24px rgba(14,27,51,.1);
+    padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+    display:grid;grid-template-columns:1fr 1fr;gap:9px;
+  }
+  .action-bar .btn{padding:13px 10px;font-size:15.5px;border-radius:12px}
+  .action-bar .btn-wa{background:#22C35E;color:#04310F}
+  .action-bar .btn-call{background:var(--navy);color:#fff}
+
+  @media (min-width:640px){
+    .facts .wrap{grid-template-columns:repeat(3,1fr);gap:18px}
+    .fact{border-bottom:0;padding:18px 0}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(3,1fr)}
+    .parts{padding:34px 30px}
+    .contact-box{padding:38px 30px}
+    footer{padding-bottom:30px}
+    .action-bar{display:none}
+  }
+  @media (min-width:900px){
+    body{font-size:17.5px}
+    .hero{padding:64px 0 72px}
+    .hero-grid{grid-template-columns:1.15fr .85fr;gap:46px}
+    .cards{grid-template-columns:repeat(3,1fr)}
+    section{padding:64px 0}
+    .parts{grid-template-columns:1fr .9fr;align-items:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  }
+  :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="هاي تكنو تريد — الرئيسية">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 4h10"/><path d="M12 4v3"/>
+          <path d="M5 14h14a7 7 0 0 1-14 0Z"/>
+          <path d="M12 7a3.5 3.5 0 0 1 3.5 3.5V14"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name" data-biz>هاي تكنو تريد</span>
+        <span class="brand-sub">صيانة أجهزة وقطع غيار</span>
+      </span>
+    </a>
+    <a class="header-call" href="tel:+201278644977">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2Z"/>
+      </svg>
+      اتصل
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> صيانة وقطع غيار</span>
+        <h1><span id="heroTitleText">أجهزة المطبخ والمنزل</span><br><span class="accent" id="heroAccent">عندنا تترجع تشتغل</span></h1>
+        <p class="lead" id="heroLead">
+          هاي تكنو تريد: صيانة العجانات والكيتشن ماشين والمايكروويف والمكانس والخلاطات،
+          وقطع غيار متوفرة لماركات براون وكينوود ومولينكس وباناسونيك وتورنيدو.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-wa" href="https://wa.me/201278644977" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.8c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.7 1-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9 5 5 0 0 0 2.3.5 2.6 2.6 0 0 0 1.9-.8 2.2 2.2 0 0 0 .5-1.5c0-.2-.2-.3-.5-.4Z"/></svg>
+            كلمني على واتساب
+          </a>
+          <a class="btn btn-call" href="tel:+201278644977">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2Z"/></svg>
+            <span data-phone>01278644977</span>
+          </a>
+        </div>
+        <div class="hero-note">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> مفيش رسوم كشف</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> قطع غيار متوفرة</span>
+        </div>
+      </div>
+
+      <div class="device-panel" aria-label="أمثلة على الأجهزة">
+        <div class="device">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10"/><path d="M12 4v3"/><path d="M5 14h14a7 7 0 0 1-14 0Z"/><path d="M12 7a3.5 3.5 0 0 1 3.5 3.5V14"/></svg>
+          <b>عجانات وكيتشن ماشين</b>
+        </div>
+        <div class="device">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="6" y="8" width="8" height="8" rx="1.5"/><path d="M17 9v1M17 13v1M17 17v.5"/></svg>
+          <b>مايكروويف</b>
+        </div>
+        <div class="device">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h11a4 4 0 0 1 4 4v5"/><path d="M4 11V8"/><path d="M19 20H8"/><path d="M4 20h1"/><path d="M7 8h5"/><circle cx="17" cy="5" r="2"/></svg>
+          <b>مكانس</b>
+        </div>
+        <div class="device">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-1 5H9L8 3Z"/><path d="M9 8h6l1.5 11a2 2 0 0 1-2 2.3H9.5a2 2 0 0 1-2-2.3L9 8Z"/><path d="M9 15h6"/></svg>
+          <b>خلاطات</b>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="offer-bar" id="offerBar" hidden>
+    <div class="wrap"><span id="offerText"></span></div>
+  </div>
+
+  <div class="facts">
+    <div class="wrap">
+      <div class="fact">
+        <span class="fact-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </span>
+        <span><b>مفيش رسوم كشف</b><small>بتكلمني وتقول المشكلة، وبنحدد الخطوة الجاية.</small></span>
+      </div>
+      <div class="fact">
+        <span class="fact-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H10a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V10a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+        </span>
+        <span><b>قطع غيار متوفرة</b><small>ولو القطعة مش موجودة، بقولك قبل الميعاد.</small></span>
+      </div>
+      <div class="fact">
+        <span class="fact-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.8 2.8 0 0 1-4-4l9.4-9.4Z"/><path d="M4 4l4 4"/></svg>
+        </span>
+        <span><b>شغل بقطع الغيار الصح</b><small>بحدد العطل والقطعة المطلوبة قبل ما أبدأ.</small></span>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">الخدمات</span>
+        <h2>بنصلح إيه؟</h2>
+        <p>أجهزة المطبخ والأجهزة المنزلية اللي بنشتغل فيها بشكل أساسي.</p>
+      </div>
+      <div class="cards" id="servicesGrid">
+        <article class="card">
+          <div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10"/><path d="M12 4v3"/><path d="M5 14h14a7 7 0 0 1-14 0Z"/><path d="M12 7a3.5 3.5 0 0 1 3.5 3.5V14"/></svg></div>
+          <h3>عجانات وكيتشن ماشين</h3>
+          <p>الموتور، التروس، السرعات، والسكينة — بنحدد العطل ونقولك القطعة المطلوبة.</p>
+        </article>
+        <article class="card">
+          <div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="6" y="8" width="8" height="8" rx="1.5"/><path d="M17 9v1M17 13v1M17 17v.5"/></svg></div>
+          <h3>مايكروويف</h3>
+          <p>مش بيسخّن، بيقف لوحده، أو بيعمل صوت؟ بنعاين الجهاز ونشوف السبب.</p>
+        </article>
+        <article class="card">
+          <div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h11a4 4 0 0 1 4 4v5"/><path d="M4 11V8"/><path d="M19 20H8"/><path d="M4 20h1"/><path d="M7 8h5"/><circle cx="17" cy="5" r="2"/></svg></div>
+          <h3>مكانس</h3>
+          <p>الشفط ضعيف، الموتور، الخرطوم أو الفرشاة — بنشتغل على المكنسة بالكامل.</p>
+        </article>
+        <article class="card">
+          <div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 5H9L8 3Z"/><path d="M9 8h6l1.5 11a2 2 0 0 1-2 2.3H9.5a2 2 0 0 1-2-2.3L9 8Z"/><path d="M9 15h6"/></svg></div>
+          <h3>خلاطات</h3>
+          <p>الخلاط بيقف، الشفشق مش بيلف، أو الكبة بتسرب؟ بنصلح الخلاطات وأجهزة المطبخ الصغيرة.</p>
+        </article>
+        <article class="card">
+          <div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H10a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V10a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></div>
+          <h3>قطع غيار</h3>
+          <p>قطع غيار متوفرة لأجهزة الماركات اللي بنشتغل فيها، وممكن أساعدك تحدد القطعة الصح.</p>
+        </article>
+        <article class="card">
+          <div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg></div>
+          <h3>استشارة قبل الشغل</h3>
+          <p>ابعت صورة الجهاز ونوعه والمشكلة، وأقولك رأيي بصراحة: يتصلح ولا يستاهل.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="brands-sec">
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker">الماركات</span>
+          <h2>بنشتغل على الماركات دي</h2>
+          <p>قطع غيار متوفرة حسب المتاح، وبنقولك قبل الميعاد لو القطعة مش موجودة.</p>
+        </div>
+        <div class="pills" id="brandsPills">
+          <span class="pill"><i aria-hidden="true"></i> براون <em>Braun</em></span>
+          <span class="pill"><i aria-hidden="true"></i> كينوود <em>Kenwood</em></span>
+          <span class="pill"><i aria-hidden="true"></i> مولينكس <em>Moulinex</em></span>
+          <span class="pill"><i aria-hidden="true"></i> باناسونيك <em>Panasonic</em></span>
+          <span class="pill"><i aria-hidden="true"></i> تورنيدو <em>Tornado</em></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">إزاي بنشتغل</span>
+        <h2>ثلاث خطوات وبس</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>كلّمني أو ابعت واتساب</h3>
+          <p>قول نوع الجهاز والماركة والمشكلة في كام كلمة.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>بنحدد العطل وقطع الغيار</h3>
+          <p>بعرف المشكلة والقطعة المطلوبة قبل الميعاد، عشان منضيعش وقت.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>نحدد الميعاد</h3>
+          <p>بنتفق على ميعاد يناسبك، ونجهز الجهاز والقطعة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="parts">
+        <div>
+          <h2>قطع غيار متوفرة</h2>
+          <p>
+            قطع غيار لأجهزة براون وكينوود ومولينكس وباناسونيك وتورنيدو.
+            لو مش متأكد من اسم القطعة، ابعت صورة الجهاز أو القطعة القديمة وأنا أقولك المطلوب.
+          </p>
+        </div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> أجزاء العجانات والكيتشن ماشين</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> شفرات وكبات وشفشق الخلاطات</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> خراطيم وفرش المكانس</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> قطع المايكروويف المتاحة</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">أسئلة متكررة</span>
+        <h2>قبل ما تكلمني</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>فيه رسوم كشف؟</summary>
+          <p>لأ، مفيش رسوم كشف. بتكلمني وتقول المشكلة، وبنحدد الخطوة الجاية.</p>
+        </details>
+        <details>
+          <summary>السعر بيتحدد إزاي؟</summary>
+          <p>بعد ما نعرف العطل والقطعة المطلوبة، بقولك التكلفة قبل ما نبدأ الشغل.</p>
+        </details>
+        <details>
+          <summary>الجهاز يستاهل يتصلح ولا أشتري جديد؟</summary>
+          <p>بقولك رأيي بصراحة حسب حالة الجهاز وتوافر القطعة — مش كل جهاز يستاهل يتصلح.</p>
+        </details>
+        <details>
+          <summary>إزاي أحجز أو أسأل؟</summary>
+          <p>ابعت واتساب أو اتصل على 01278644977، وقول نوع الجهاز والمشكلة.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact">
+    <section>
+      <div class="wrap">
+        <div class="contact-box">
+          <h2 id="contactTitle">ابعتلي صورة الجهاز والمشكلة</h2>
+          <p id="contactText">رسالة واحدة على واتساب، وأقولك إيه المطلوب ولو القطعة متوفرة.</p>
+          <div class="contact-actions">
+            <a class="btn btn-wa" href="https://wa.me/201278644977" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.8c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.7 1-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9 5 5 0 0 0 2.3.5 2.6 2.6 0 0 0 1.9-.8 2.2 2.2 0 0 0 .5-1.5c0-.2-.2-.3-.5-.4Z"/></svg>
+              واتساب
+            </a>
+            <a class="btn btn-solid-navy" href="tel:+201278644977">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2Z"/></svg>
+              اتصل
+            </a>
+          </div>
+          <div class="phone-line">رقم الواتساب والاتصال: <b data-phone>01278644977</b></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 4h10"/><path d="M12 4v3"/>
+          <path d="M5 14h14a7 7 0 0 1-14 0Z"/>
+          <path d="M12 7a3.5 3.5 0 0 1 3.5 3.5V14"/>
+        </svg>
+      </span>
+      <span data-biz>هاي تكنو تريد</span>
+    </div>
+    <div id="footerTagline">صيانة أجهزة منزلية وقطع غيار — براون، كينوود، مولينكس، باناسونيك، تورنيدو.</div>
+    <div>واتساب واتصال: <a class="f-phone" href="tel:+201278644977"><span data-phone>01278644977</span></a></div>
+    <div class="fineprint">© 2026 <span data-biz>هاي تكنو تريد</span>. جميع الحقوق محفوظة. <a href="admin.html" title="لوحة التحكم" aria-label="لوحة التحكم" style="color:#8697B0;text-decoration:none;font-size:15px">⚙</a></div>
+  </div>
+</footer>
+
+<nav class="action-bar" aria-label="تواصل سريع">
+  <a class="btn btn-wa" href="https://wa.me/201278644977" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.8c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.7 1-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9 5 5 0 0 0 2.3.5 2.6 2.6 0 0 0 1.9-.8 2.2 2.2 0 0 0 .5-1.5c0-.2-.2-.3-.5-.4Z"/></svg>
+    واتساب
+  </a>
+  <a class="btn btn-call" href="tel:+201278644977">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2Z"/></svg>
+    اتصل
+  </a>
+</nav>
+
+<script>
+(function () {
+  var KEY = 'hitechno_site_v1';
+  var ICONS = {
+    mixer: '<path d="M7 4h10"/><path d="M12 4v3"/><path d="M5 14h14a7 7 0 0 1-14 0Z"/><path d="M12 7a3.5 3.5 0 0 1 3.5 3.5V14"/>',
+    microwave: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="6" y="8" width="8" height="8" rx="1.5"/><path d="M17 9v1M17 13v1M17 17v.5"/>',
+    vacuum: '<path d="M4 11h11a4 4 0 0 1 4 4v5"/><path d="M4 11V8"/><path d="M19 20H8"/><path d="M4 20h1"/><path d="M7 8h5"/><circle cx="17" cy="5" r="2"/>',
+    blender: '<path d="M8 3h8l-1 5H9L8 3Z"/><path d="M9 8h6l1.5 11a2 2 0 0 1-2 2.3H9.5a2 2 0 0 1-2-2.3L9 8Z"/><path d="M9 15h6"/>',
+    parts: '<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H10a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V10a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',
+    chat: '<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/>',
+    wrench: '<path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.8 2.8 0 0 1-4-4l9.4-9.4Z"/><path d="M4 4l4 4"/>',
+    star: '<path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.8l6.5-.9Z"/>'
+  };
+
+  var cfg = null;
+  try { cfg = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { cfg = null; }
+  if (!cfg || typeof cfg !== 'object') return;
+
+  function svg(name) {
+    var d = ICONS[name] || ICONS.parts;
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  }
+  function text(sel, val) {
+    if (typeof val !== 'string' || !val.trim()) return;
+    document.querySelectorAll(sel).forEach(function (el) { el.textContent = val; });
+  }
+
+  if (cfg.bizName) {
+    text('[data-biz]', cfg.bizName);
+    document.title = cfg.bizName + ' | صيانة أجهزة وقطع غيار';
+  }
+  if (cfg.tagline) text('.brand-sub', cfg.tagline);
+  if (cfg.heroTitle) text('#heroTitleText', cfg.heroTitle);
+  if (cfg.heroAccent) text('#heroAccent', cfg.heroAccent);
+  if (cfg.intro) text('#heroLead', cfg.intro);
+  if (cfg.contactTitle) text('#contactTitle', cfg.contactTitle);
+  if (cfg.contactText) text('#contactText', cfg.contactText);
+  if (cfg.footerTagline) text('#footerTagline', cfg.footerTagline);
+
+  if (cfg.phone) {
+    var raw = String(cfg.phone);
+    var tel = '+' + raw.replace(/[^\d]/g, '');
+    document.querySelectorAll('a[href^="tel:"]').forEach(function (a) { a.setAttribute('href', 'tel:' + tel); });
+    document.querySelectorAll('[data-phone]').forEach(function (el) { el.textContent = raw; });
+    var intl = cfg.whatsappIntl || (function () {
+      var d = raw.replace(/\D/g, '');
+      return d.charAt(0) === '0' ? '20' + d.slice(1) : d;
+    })();
+    document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) { a.setAttribute('href', 'https://wa.me/' + intl); });
+  }
+
+  var offerBar = document.getElementById('offerBar');
+  if (offerBar) {
+    if (cfg.offer && cfg.offer.trim()) {
+      document.getElementById('offerText').textContent = cfg.offer.trim();
+      offerBar.hidden = false;
+    } else {
+      offerBar.hidden = true;
+    }
+  }
+
+  var grid = document.getElementById('servicesGrid');
+  if (grid && Array.isArray(cfg.services) && cfg.services.length) {
+    grid.innerHTML = cfg.services.map(function (s) {
+      var card = document.createElement('article');
+      card.className = 'card';
+      var ico = document.createElement('div');
+      ico.className = 'card-ico';
+      ico.innerHTML = svg(s.icon);
+      var h = document.createElement('h3');
+      h.textContent = s.name || '';
+      var p = document.createElement('p');
+      p.textContent = s.desc || '';
+      card.appendChild(ico); card.appendChild(h); card.appendChild(p);
+      return card.outerHTML;
+    }).join('');
+  }
+
+  var pills = document.getElementById('brandsPills');
+  if (pills && Array.isArray(cfg.brands) && cfg.brands.length) {
+    pills.innerHTML = cfg.brands.map(function (b) {
+      var ar = (typeof b === 'string') ? b : (b.ar || '');
+      var en = (typeof b === 'string') ? '' : (b.en || '');
+      var s = '<span class="pill"><i aria-hidden="true"></i> ' + ar.replace(/[<>&]/g, '') + (en ? ' <em>' + en.replace(/[<>&]/g, '') + '</em>' : '') + '</span>';
+      return s;
+    }).join('');
+  }
+})();
+</script>
+
+</body>
+</html>
