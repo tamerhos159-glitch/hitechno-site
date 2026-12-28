@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة التحكم | هاي تكنو تريد</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E1B33">
+<style>
+  :root{
+    --navy:#0E1B33;--navy-2:#16253F;--navy-3:#1D3055;
+    --orange:#F07C1E;--orange-dark:#D2660F;--orange-soft:#FDEFE2;
+    --ink:#12203A;--muted:#5B6B85;--line:#E3E8F0;--bg:#F2F4F8;--card:#fff;
+    --green:#1FA855;--red:#C8362C;
+    --shadow:0 10px 30px rgba(14,27,51,.08);--shadow-sm:0 4px 14px rgba(14,27,51,.06);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);line-height:1.8;font-size:16px;
+    font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,Arial,sans-serif;
+  }
+  h1,h2,h3{margin:0;line-height:1.45;font-weight:800}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+  .top{
+    background:linear-gradient(160deg,var(--navy),var(--navy-3));color:#fff;
+    padding:18px 0;position:sticky;top:0;z-index:30;
+    box-shadow:0 6px 20px rgba(14,27,51,.18);
+  }
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .top h1{font-size:19px;display:flex;align-items:center;gap:10px}
+  .badge{
+    background:rgba(240,124,30,.18);color:#FFC48F;border:1px solid rgba(240,124,30,.4);
+    font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;
+  }
+  .top a.back{
+    background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:14px;
+    padding:9px 15px;border-radius:11px;text-decoration:none;border:1px solid rgba(255,255,255,.16);
+  }
+  .layout{display:grid;gap:16px;padding:18px 0 230px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm)}
+  .panel h2{font-size:16.5px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+  .panel h2 span.n{
+    width:24px;height:24px;border-radius:7px;background:var(--navy);color:#fff;
+    font-size:13px;display:grid;place-items:center;flex:0 0 auto;
+  }
+  .panel .hint{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+  label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+  input[type=text],input[type=tel],textarea,select{
+    width:100%;font-family:inherit;font-size:15.5px;color:var(--ink);
+    background:#FBFCFE;border:1px solid var(--line);border-radius:11px;padding:11px 13px;
+    line-height:1.7;
+  }
+  textarea{min-height:82px;resize:vertical}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--orange);background:#fff;box-shadow:0 0 0 3px rgba(240,124,30,.14)}
+  .row2{display:grid;gap:12px}
+  .svc{
+    border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:10px;background:#FBFCFE;
+  }
+  .svc-top{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+  .svc .del{
+    background:#FDECEA;color:var(--red);border:1px solid #F7C9C4;border-radius:10px;
+    font-weight:800;font-size:14px;padding:10px 12px;cursor:pointer;line-height:1;
+  }
+  .svc .del:hover{background:#FAD9D5}
+  .mini{font-size:12.5px;color:var(--muted);margin:0 0 4px}
+  .add{
+    width:100%;background:var(--orange-soft);color:var(--orange-dark);border:1px dashed #F0BE93;
+    border-radius:12px;font-weight:800;font-size:15px;padding:12px;cursor:pointer;
+  }
+  .add:hover{background:#FBE4CF}
+  .brands{display:grid;gap:8px}
+  .brand-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+  .brand-row input{font-size:14.5px;padding:9px 11px}
+  .brand-row .del{
+    background:#FDECEA;color:var(--red);border:1px solid #F7C9C4;border-radius:10px;
+    font-weight:800;font-size:14px;padding:0 12px;cursor:pointer;
+  }
+  .actions{
+    position:fixed;inset-inline:0;bottom:0;z-index:50;background:rgba(255,255,255,.98);
+    border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(14,27,51,.1);
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  }
+  .actions .wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-family:inherit;font-weight:800;font-size:15px;padding:13px 16px;border-radius:12px;
+    border:1px solid transparent;cursor:pointer;text-decoration:none;
+  }
+  .btn-save{background:var(--green);color:#fff;box-shadow:0 8px 18px rgba(31,168,85,.25)}
+  .btn-export{background:var(--navy);color:#fff}
+  .btn-import{background:#fff;color:var(--navy);border-color:var(--line)}
+  .btn-reset{background:#fff;color:var(--red);border-color:#F3CFCB}
+  .status{
+    grid-column:1/-1;font-size:13.5px;font-weight:700;text-align:center;
+    padding:6px 0 0;color:var(--muted);min-height:20px;
+  }
+  .status.ok{color:var(--green)}
+  .status.err{color:var(--red)}
+  /* preview */
+  .preview{
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;
+  }
+  .pv-hero{background:linear-gradient(160deg,var(--navy),var(--navy-3));color:#fff;padding:18px 16px}
+  .pv-biz{font-size:13px;font-weight:800;color:#FFC48F;margin-bottom:8px}
+  .pv-hero h3{font-size:19px;line-height:1.5}
+  .pv-hero h3 em{font-style:normal;color:var(--orange);display:block}
+  .pv-hero p{font-size:13.5px;color:#C7D2E4;margin-top:8px}
+  .pv-offer{background:var(--orange);color:#fff;font-weight:700;font-size:13px;text-align:center;padding:8px 12px}
+  .pv-body{padding:14px 16px}
+  .pv-grid{display:grid;gap:8px}
+  .pv-card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#FBFCFE}
+  .pv-card b{font-size:13.5px;display:block}
+  .pv-card small{color:var(--muted);font-size:12px;line-height:1.6;display:block}
+  .pv-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .pv-pill{background:#F2F5FA;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+  .pv-actions{display:flex;gap:8px;margin-top:14px}
+  .pv-actions span{
+    flex:1;text-align:center;font-size:12.5px;font-weight:800;padding:9px;border-radius:9px;
+  }
+  .pv-wa{background:#22C35E;color:#04310F}
+  .pv-call{background:var(--navy);color:#fff}
+  .note{
+    background:#FFF8EC;border:1px solid #F5DFBC;border-radius:12px;padding:12px 14px;
+    font-size:13.5px;color:#6B5A48;margin-bottom:14px;
+  }
+  .note b{color:#8A5A17}
+  @media (min-width:900px){
+    .layout{grid-template-columns:1.25fr .75fr;align-items:start;padding-bottom:130px}
+    .col-a{display:grid;gap:16px}
+    .col-b{position:sticky;top:96px}
+    .row2{grid-template-columns:1fr 1fr}
+    .actions .wrap{grid-template-columns:auto auto auto auto 1fr;justify-content:start}
+    .status{grid-column:auto;text-align:right;padding:0 8px;align-self:center}
+  }
+  :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <h1>لوحة التحكم <span class="badge">هاي تكنو تريد</span></h1>
+    <a class="back" href="index.html">الصفحة الرئيسية ↗</a>
+  </div>
+</div>
+
+<form id="form" novalidate>
+<div class="wrap layout">
+
+  <div class="col-a">
+
+    <div class="note" id="storageNote" hidden>
+      <b>تنبيه:</b> المتصفح مش بيسمح بالحفظ هنا (غالبًا الصفحة مفتوحة كملف مباشر). ارفع الملفين على نفس الموقع، أو استخدم «تصدير» وابعتلي الملف.
+    </div>
+
+    <section class="panel">
+      <h2><span class="n">1</span> بيانات النشاط</h2>
+      <p class="hint">الاسم والرقم اللي يظهروا في الصفحة كلها.</p>
+      <div class="row2">
+        <div>
+          <label for="bizName">اسم النشاط</label>
+          <input type="text" id="bizName" autocomplete="organization">
+        </div>
+        <div>
+          <label for="tagline">وصف قصير تحت الاسم</label>
+          <input type="text" id="tagline">
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label for="phone">رقم الواتساب والاتصال</label>
+          <input type="tel" id="phone" inputmode="tel" placeholder="01278644977">
+          <p class="mini" id="phoneHint"></p>
+        </div>
+        <div>
+          <label for="offer">عرض أو ملاحظة (اختياري)</label>
+          <textarea id="offer" placeholder="سيبه فاضي لو مش عايز شريط عرض في الصفحة"></textarea>
+          <p class="mini">لو كتبت حاجة، بتظهر شريط برتقالي تحت العنوان.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="n">2</span> نصوص الصفحة</h2>
+      <p class="hint">العنوان الكبير والنص التعريفي.</p>
+      <div class="row2">
+        <div>
+          <label for="heroTitle">العنوان الرئيسي</label>
+          <input type="text" id="heroTitle">
+        </div>
+        <div>
+          <label for="heroAccent">السطر البرتقالي تحت العنوان</label>
+          <input type="text" id="heroAccent">
+        </div>
+      </div>
+      <label for="intro">النص التعريفي</label>
+      <textarea id="intro" rows="4"></textarea>
+      <div class="row2">
+        <div>
+          <label for="contactTitle">عنوان قسم التواصل</label>
+          <input type="text" id="contactTitle">
+        </div>
+        <div>
+          <label for="contactText">سطر تحت عنوان التواصل</label>
+          <input type="text" id="contactText">
+        </div>
+      </div>
+      <label for="footerTagline">سطر الفوتر</label>
+      <input type="text" id="footerTagline">
+    </section>
+
+    <section class="panel">
+      <h2><span class="n">3</span> الخدمات</h2>
+      <p class="hint">أضف أو عدّل أو احذف. الاسم والوصف والأيقونة بس.</p>
+      <div id="servicesList"></div>
+      <button type="button" class="add" id="addService">+ ضيف خدمة</button>
+    </section>
+
+    <section class="panel">
+      <h2><span class="n">4</span> الماركات</h2>
+      <p class="hint">الاسم بالعربي، والاسم بالإنجليزي اختياري.</p>
+      <div class="brands" id="brandsList"></div>
+      <button type="button" class="add" id="addBrand" style="margin-top:10px">+ ضيف ماركة</button>
+    </section>
+
+    <section class="panel">
+      <h2><span class="n">5</span> النسخ الاحتياطي</h2>
+      <p class="hint">التعديلات بتتحفظ في المتصفح اللي انت شغال عليه. «تصدير» بينزّل ملف تقدر تحتفظ بيه أو تبعته، و«استيراد» بيرجّع التعديلات.</p>
+      <div class="row2">
+        <button type="button" class="btn btn-export" id="exportBtn">⬇ تصدير ملف JSON</button>
+        <button type="button" class="btn btn-import" id="importBtn">⬆ استيراد ملف</button>
+      </div>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+      <button type="button" class="btn btn-reset" id="resetBtn" style="margin-top:10px;width:100%">رجوع للبيانات الافتراضية</button>
+    </section>
+
+  </div>
+
+  <div class="col-b">
+    <section class="panel">
+      <h2>معاينة مباشرة</h2>
+      <p class="hint">شكل مختصر للصفحة، بيتحدّث وانت بتكتب.</p>
+      <div class="preview">
+        <div class="pv-hero">
+          <div class="pv-biz" id="pvBiz">هاي تكنو تريد</div>
+          <h3><span id="pvTitle">أجهزة المطبخ والمنزل</span><em id="pvAccent">عندنا تترجع تشتغل</em></h3>
+          <p id="pvIntro"></p>
+        </div>
+        <div class="pv-offer" id="pvOffer" hidden></div>
+        <div class="pv-body">
+          <div class="pv-grid" id="pvServices"></div>
+          <div class="pv-pills" id="pvBrands"></div>
+          <div class="pv-actions">
+            <span class="pv-wa">واتساب</span>
+            <span class="pv-call">اتصال</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</div>
+
+<div class="actions">
+  <div class="wrap">
+    <button type="submit" class="btn btn-save">✓ حفظ التعديلات</button>
+    <button type="button" class="btn btn-export" id="exportBtn2">تصدير</button>
+    <button type="button" class="btn btn-import" id="importBtn2">استيراد</button>
+    <a class="btn btn-import" href="index.html">عرض الصفحة</a>
+    <div class="status" id="status"></div>
+  </div>
+</div>
+</form>
+
+<script>
+(function () {
+  var KEY = 'hitechno_site_v1';
+
+  var ICON_OPTIONS = [
+    ['mixer', 'عجانة / كيتشن ماشين'],
+    ['microwave', 'مايكروويف'],
+    ['vacuum', 'مكنسة'],
+    ['blender', 'خلاط'],
+    ['parts', 'قطع غيار'],
+    ['chat', 'استشارة / رسائل'],
+    ['wrench', 'صيانة / أدوات'],
+    ['star', 'ميزة']
+  ];
+
+  var DEFAULTS = {
+    bizName: 'هاي تكنو تريد',
+    tagline: 'صيانة أجهزة وقطع غيار',
+    phone: '01278644977',
+    heroTitle: 'أجهزة المطبخ والمنزل',
+    heroAccent: 'عندنا تترجع تشتغل',
+    intro: 'هاي تكنو تريد: صيانة العجانات والكيتشن ماشين والمايكروويف والمكانس والخلاطات، وقطع غيار متوفرة لماركات براون وكينوود ومولينكس وباناسونيك وتورنيدو.',
+    offer: '',
+    contactTitle: 'ابعتلي صورة الجهاز والمشكلة',
+    contactText: 'رسالة واحدة على واتساب، وأقولك إيه المطلوب ولو القطعة متوفرة.',
+    footerTagline: 'صيانة أجهزة منزلية وقطع غيار — براون، كينوود، مولينكس، باناسونيك، تورنيدو.',
+    services: [
+      { icon: 'mixer', name: 'عجانات وكيتشن ماشين', desc: 'الموتور، التروس، السرعات، والسكينة — بنحدد العطل ونقولك القطعة المطلوبة.' },
+      { icon: 'microwave', name: 'مايكروويف', desc: 'مش بيسخّن، بيقف لوحده، أو بيعمل صوت؟ بنعاين الجهاز ونشوف السبب.' },
+      { icon: 'vacuum', name: 'مكانس', desc: 'الشفط ضعيف، الموتور، الخرطوم أو الفرشاة — بنشتغل على المكنسة بالكامل.' },
+      { icon: 'blender', name: 'خلاطات', desc: 'الخلاط بيقف، الشفشق مش بيلف، أو الكبة بتسرب؟ بنصلح الخلاطات وأجهزة المطبخ الصغيرة.' },
+      { icon: 'parts', name: 'قطع غيار', desc: 'قطع غيار متوفرة لأجهزة الماركات اللي بنشتغل فيها، وممكن أساعدك تحدد القطعة الصح.' },
+      { icon: 'chat', name: 'استشارة قبل الشغل', desc: 'ابعت صورة الجهاز ونوعه والمشكلة، وأقولك رأيي بصراحة: يتصلح ولا يستاهل.' }
+    ],
+    brands: [
+      { ar: 'براون', en: 'Braun' },
+      { ar: 'كينوود', en: 'Kenwood' },
+      { ar: 'مولينكس', en: 'Moulinex' },
+      { ar: 'باناسونيك', en: 'Panasonic' },
+      { ar: 'تورنيدو', en: 'Tornado' }
+    ]
+  };
+
+  var statusEl = document.getElementById('status');
+  var storageOK = true;
+  try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); }
+  catch (e) { storageOK = false; }
+  if (!storageOK) document.getElementById('storageNote').hidden = false;
+
+  function say(msg, kind) {
+    statusEl.textContent = msg || '';
+    statusEl.className = 'status' + (kind ? ' ' + kind : '');
+  }
+
+  function loadSaved() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      return (o && typeof o === 'object') ? o : null;
+    } catch (e) { return null; }
+  }
+
+  function el(tag, cls, html) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+
+  /* ---------- services ---------- */
+  var servicesList = document.getElementById('servicesList');
+
+  function serviceRow(svc) {
+    var box = el('div', 'svc');
+    var top = el('div', 'svc-top');
+    var nameWrap = el('div');
+    nameWrap.appendChild(el('p', 'mini', 'اسم الخدمة'));
+    var nameInput = document.createElement('input');
+    nameInput.type = 'text';
+    nameInput.className = 'svc-name';
+    nameInput.value = svc.name || '';
+    nameInput.setAttribute('placeholder', 'مثال: عجانات وكيتشن ماشين');
+    nameWrap.appendChild(nameInput);
+    var del = el('button', 'del', 'حذف');
+    del.type = 'button';
+    del.addEventListener('click', function () { box.remove(); refreshPreview(); });
+    top.appendChild(nameWrap);
+    top.appendChild(del);
+
+    var iconWrap = el('div');
+    iconWrap.appendChild(el('p', 'mini', 'الأيقونة'));
+    var sel = document.createElement('select');
+    sel.className = 'svc-icon';
+    ICON_OPTIONS.forEach(function (opt) {
+      var o = document.createElement('option');
+      o.value = opt[0]; o.textContent = opt[1];
+      sel.appendChild(o);
+    });
+    sel.value = svc.icon || 'parts';
+    iconWrap.appendChild(sel);
+
+    var descWrap = el('div');
+    descWrap.appendChild(el('p', 'mini', 'وصف قصير'));
+    var desc = document.createElement('textarea');
+    desc.className = 'svc-desc';
+    desc.rows = 2;
+    desc.value = svc.desc || '';
+    descWrap.appendChild(desc);
+
+    box.appendChild(top);
+    box.appendChild(iconWrap);
+    box.appendChild(descWrap);
+    [nameInput, sel, desc].forEach(function (n) {
+      n.addEventListener('input', refreshPreview);
+      n.addEventListener('change', refreshPreview);
+    });
+    return box;
+  }
+
+  function addService(svc) {
+    servicesList.appendChild(serviceRow(svc || { icon: 'parts', name: '', desc: '' }));
+  }
+
+  /* ---------- brands ---------- */
+  var brandsList = document.getElementById('brandsList');
+
+  function brandRow(b) {
+    var row = el('div', 'brand-row');
+    var ar = document.createElement('input');
+    ar.type = 'text'; ar.className = 'brand-ar'; ar.value = (b && b.ar) || '';
+    ar.setAttribute('placeholder', 'بالعربي (براون)');
+    var en = document.createElement('input');
+    en.type = 'text'; en.className = 'brand-en'; en.value = (b && b.en) || '';
+    en.setAttribute('placeholder', 'بالإنجليزي (Braun)');
+    var del = el('button', 'del', '×');
+    del.type = 'button';
+    del.setAttribute('aria-label', 'حذف الماركة');
+    del.addEventListener('click', function () { row.remove(); refreshPreview(); });
+    [ar, en].forEach(function (n) { n.addEventListener('input', refreshPreview); });
+    row.appendChild(ar); row.appendChild(en); row.appendChild(del);
+    return row;
+  }
+
+  function addBrand(b) { brandsList.appendChild(brandRow(b || {})); }
+
+  /* ---------- read / write form ---------- */
+  function fillForm(cfg) {
+    document.getElementById('bizName').value = cfg.bizName || '';
+    document.getElementById('tagline').value = cfg.tagline || '';
+    document.getElementById('phone').value = cfg.phone || '';
+    document.getElementById('heroTitle').value = cfg.heroTitle || '';
+    document.getElementById('heroAccent').value = cfg.heroAccent || '';
+    document.getElementById('intro').value = cfg.intro || '';
+    document.getElementById('offer').value = cfg.offer || '';
+    document.getElementById('contactTitle').value = cfg.contactTitle || '';
+    document.getElementById('contactText').value = cfg.contactText || '';
+    document.getElementById('footerTagline').value = cfg.footerTagline || '';
+
+    servicesList.innerHTML = '';
+    (cfg.services || []).forEach(function (s) { addService(s); });
+
+    brandsList.innerHTML = '';
+    (cfg.brands || []).forEach(function (b) { addBrand(b); });
+
+    refreshPreview();
+  }
+
+  function readForm() {
+    var services = [].map.call(servicesList.querySelectorAll('.svc'), function (box) {
+      return {
+        icon: box.querySelector('.svc-icon').value,
+        name: box.querySelector('.svc-name').value.trim(),
+        desc: box.querySelector('.svc-desc').value.trim()
+      };
+    }).filter(function (s) { return s.name; });
+
+    var brands = [].map.call(brandsList.querySelectorAll('.brand-row'), function (row) {
+      return {
+        ar: row.querySelector('.brand-ar').value.trim(),
+        en: row.querySelector('.brand-en').value.trim()
+      };
+    }).filter(function (b) { return b.ar || b.en; });
+
+    return {
+      bizName: document.getElementById('bizName').value.trim(),
+      tagline: document.getElementById('tagline').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      heroTitle: document.getElementById('heroTitle').value.trim(),
+      heroAccent: document.getElementById('heroAccent').value.trim(),
+      intro: document.getElementById('intro').value.trim(),
+      offer: document.getElementById('offer').value.trim(),
+      contactTitle: document.getElementById('contactTitle').value.trim(),
+      contactText: document.getElementById('contactText').value.trim(),
+      footerTagline: document.getElementById('footerTagline').value.trim(),
+      services: services,
+      brands: brands,
+      updatedAt: new Date().toISOString()
+    };
+  }
+
+  /* ---------- preview ---------- */
+  function refreshPreview() {
+    var c = readForm();
+    document.getElementById('pvBiz').textContent = c.bizName || 'هاي تكنو تريد';
+    document.getElementById('pvTitle').textContent = c.heroTitle || '';
+    document.getElementById('pvAccent').textContent = c.heroAccent || '';
+    document.getElementById('pvIntro').textContent = c.intro || '';
+
+    var offerBox = document.getElementById('pvOffer');
+    if (c.offer) { offerBox.textContent = c.offer; offerBox.hidden = false; }
+    else { offerBox.hidden = true; }
+
+    var grid = document.getElementById('pvServices');
+    grid.innerHTML = '';
+    c.services.forEach(function (s) {
+      var card = el('div', 'pv-card');
+      var b = document.createElement('b'); b.textContent = s.name;
+      var small = document.createElement('small'); small.textContent = s.desc;
+      card.appendChild(b); card.appendChild(small);
+      grid.appendChild(card);
+    });
+
+    var pills = document.getElementById('pvBrands');
+    pills.innerHTML = '';
+    c.brands.forEach(function (b) {
+      var p = el('span', 'pv-pill');
+      p.textContent = b.ar + (b.en ? ' ' + b.en : '');
+      pills.appendChild(p);
+    });
+
+    var d = (c.phone || '').replace(/\D/g, '');
+    var intl = d.charAt(0) === '0' ? '20' + d.slice(1) : d;
+    document.getElementById('phoneHint').textContent = d ? ('لينك الواتساب هيبقى: wa.me/' + intl) : 'اكتب الرقم بصيغة 01xxxxxxxxx';
+  }
+
+  /* ---------- actions ---------- */
+  document.getElementById('addService').addEventListener('click', function () {
+    addService({ icon: 'parts', name: '', desc: '' });
+    var rows = servicesList.querySelectorAll('.svc');
+    var last = rows[rows.length - 1];
+    if (last) last.querySelector('.svc-name').focus();
+  });
+  document.getElementById('addBrand').addEventListener('click', function () {
+    addBrand({});
+    var rows = brandsList.querySelectorAll('.brand-row');
+    var last = rows[rows.length - 1];
+    if (last) last.querySelector('.brand-ar').focus();
+  });
+
+  document.getElementById('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var cfg = readForm();
+    if (!cfg.bizName) { say('اكتب اسم النشاط الأول', 'err'); return; }
+    if (!cfg.phone.replace(/\D/g, '')) { say('اكتب رقم الواتساب والاتصال', 'err'); return; }
+    if (!cfg.services.length) { say('ضيف خدمة واحدة على الأقل', 'err'); return; }
+    try {
+      localStorage.setItem(KEY, JSON.stringify(cfg));
+      say('اتحفظ ✓ — افتح الصفحة الرئيسية عشان تشوف التعديل', 'ok');
+    } catch (err) {
+      say('المتصفح رفض الحفظ. استخدم «تصدير» وابعتلي الملف.', 'err');
+    }
+  });
+
+  function exportJSON() {
+    var cfg = readForm();
+    var blob = new Blob([JSON.stringify(cfg, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'hitechno-site-config.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    say('اتصدّر الملف ✓', 'ok');
+  }
+  document.getElementById('exportBtn').addEventListener('click', exportJSON);
+  document.getElementById('exportBtn2').addEventListener('click', exportJSON);
+
+  var importFile = document.getElementById('importFile');
+  function openImport() { importFile.value = ''; importFile.click(); }
+  document.getElementById('importBtn').addEventListener('click', openImport);
+  document.getElementById('importBtn2').addEventListener('click', openImport);
+
+  importFile.addEventListener('change', function () {
+    var f = importFile.files && importFile.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var cfg = JSON.parse(String(reader.result));
+        if (!cfg || typeof cfg !== 'object') throw new Error('bad');
+        fillForm({
+          bizName: cfg.bizName, tagline: cfg.tagline, phone: cfg.phone,
+          heroTitle: cfg.heroTitle, heroAccent: cfg.heroAccent, intro: cfg.intro,
+          offer: cfg.offer, contactTitle: cfg.contactTitle, contactText: cfg.contactText,
+          footerTagline: cfg.footerTagline,
+          services: Array.isArray(cfg.services) ? cfg.services : DEFAULTS.services,
+          brands: Array.isArray(cfg.brands) ? cfg.brands : DEFAULTS.brands
+        });
+        say('اتقرأ الملف ✓ — راجع واضغط «حفظ»', 'ok');
+      } catch (err) {
+        say('الملف مش صالح. لازم يكون ملف JSON اللي طلع من «تصدير».', 'err');
+      }
+    };
+    reader.readAsText(f);
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    if (!confirm('ترجع كل الكلام للنسخة الأصلية؟ التعديلات اللي محفوظة هتتشال.')) return;
+    fillForm(DEFAULTS);
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    say('رجعت للبيانات الافتراضية. اضغط «حفظ» لو عايز تثبتها.', 'ok');
+  });
+
+  ['bizName','tagline','phone','heroTitle','heroAccent','intro','offer','contactTitle','contactText','footerTagline']
+    .forEach(function (id) {
+      var n = document.getElementById(id);
+      if (n) n.addEventListener('input', refreshPreview);
+    });
+
+  fillForm(loadSaved() || DEFAULTS);
+})();
+</script>
+</body>
+</html>

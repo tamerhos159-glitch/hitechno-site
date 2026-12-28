@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tamerhos159-glitch.github.io/hitechno-site/sitemap.xml
